@@ -13,12 +13,16 @@ func TestConstant(t *testing.T) {
 	const maxRetry = 3
 	fmt.Println(pi, maxRetry) // print->3.14159 3
 
-	// 无类型常量(untyped constant): 声明时不写类型的常量,使用时再按上下文确定类型
+	// Go的不同数值类型之间不会隐式转换(int不能直接赋给float64)
+	// 无类型常量(untyped constant): 声明时不写类型,没有固定类型,使用时按上下文确定,因此可以赋给int也可以赋给float64
 	const ten = 10
 	var a int = ten
 	var b float64 = ten
 	fmt.Printf("%T %T\n", a, b) // print->int float64
-	// var c float64 = maxRetry // 编译错误: maxRetry已指定为int,不能直接当float64用
+
+	// 声明时写了类型的常量,类型就固定了
+	const typedTen int = 10
+	// var c float64 = typedTen // 编译错误: cannot use typedTen (constant 10 of type int) as float64 value in variable declaration
 
 	// iota: const块内的行号计数器,从0开始每行加1,每个const块重新从0开始
 	// 省略右侧时沿用上一行的表达式
