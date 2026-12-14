@@ -26,10 +26,15 @@ Go 官方实战教程: https://go.dev/doc/tutorial/
 #### 目录与代码
 
 - 根目录是单个Go module(go.mod),不再新建go.mod
-- 每个可运行示例是一个独立目录,内含main.go(package main),如: a_basic/variable/main.go
-- 运行: go run ./a_basic/variable
+- 一个知识点一个文件: 在一级目录下写xxx_test.go,内含一个TestXxx函数,如: a_basic/01_variable_test.go中的TestVariable
+- 文件名加两位数字前缀表示学习顺序,如: 01_variable_test.go、02_constant_test.go
+- 运行: go test -v -run '^TestVariable$' ./a_basic (需加-v才显示输出;^$避免匹配到同前缀的其他Test)
+- 文件开头注释写明知识点名称和运行命令
+- package名与所在目录同名,如: package a_basic
+- 同一目录下所有文件属于同一个package,包级标识符(变量、常量、类型、函数)不能重名,命名尽量具体,如: appVersion而不是version
+- 必须作为独立程序运行的知识点(如os.Args、os.Exit、main退出对goroutine的影响、HTTP服务)才单独建目录,内含main.go(package main),运行: go run ./f_concurrency/xxx
+- 需要被测代码时(如h_testing),被测代码写在同目录的普通.go文件中
 - 供import的package按Go惯例命名: 小写单词,不含下划线,如: g_packages_modules/mathx
-- 测试按Go惯例写在被测代码同目录的xxx_test.go中,用go test运行
 - 新增一级目录时同步更新README.md的目录
 - 代码需通过gofmt格式化和go vet检查
 
@@ -37,7 +42,8 @@ Go 官方实战教程: https://go.dev/doc/tutorial/
 
 - 代码注释尽可能使用中文,专业术语保留英文原文。中文注释使用英文半角标点,除有序列表标记和冒号外,标点与相邻中文之间不加空格;句尾不额外添加标点。
 - 有序列表标记(如 `1.`、`2.`、`3.`、`1、`、`2、` 等)和冒号(`:`)后统一保留一个空格。
-- 适度注释: 只说明Go的语法规则和易错点,不解释通用编程概念
+- 注释精简: 读者已有其他语言基础,目标是尽快掌握Go,只点出Go特有的规则和常见易错点,不解释通用编程概念
+- 只讲常用写法,冷门的用法和写法不介绍
 - 注释不与Rust等其他语言对比
 - 只注释当前主题涉及的概念,不提前引入后续主题的内容
 - 有输出的语句在行尾用 `// print->输出内容` 标注
