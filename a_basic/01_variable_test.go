@@ -13,7 +13,7 @@ var appVersion = "1.0"
 var (
 	serverHost = "localhost"
 	serverPort = 8080
-)
+) // 声明多个变量
 
 func TestVariable(t *testing.T) {
 	// 零值(zero value): 声明时未赋值的变量自动取零值,数值为0,bool为false,string为""
