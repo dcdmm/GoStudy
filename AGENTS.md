@@ -11,7 +11,7 @@ Go 官方实战教程: https://go.dev/doc/tutorial/
 
 参考RustStudy"字母前缀表示学习顺序、从基础到高级、从简单到复杂"的组织方式,但主题划分与代码组织遵循Go自身的特性和惯例,不照搬Rust的目录:
 
-* a_basic--->基础: 变量与零值、常量与iota、基本类型与类型转换、函数(多返回值、可变参数)、流程控制(for/if/switch)、defer
+* a_basic--->基础: 变量与零值、常量与iota、基本类型与类型转换、流程控制(if/for/switch)、函数(多返回值、可变参数)、defer
 * b_types--->复合类型: 指针、struct、array、slice、map、range、string/byte/rune、函数值与闭包
 * c_methods_interfaces--->方法与接口: 值/指针接收者、接口、any、类型断言、type switch、嵌入(embedding)
 * d_errors--->错误处理: error、自定义error、errors.Is/As、%w包装、panic/recover
@@ -44,6 +44,7 @@ Go 官方实战教程: https://go.dev/doc/tutorial/
 - 有序列表标记(如 `1.`、`2.`、`3.`、`1、`、`2、` 等)和冒号(`:`)后统一保留一个空格。
 - 注释精简: 读者已有其他语言基础,目标是尽快掌握Go,只点出Go特有的规则和常见易错点,不解释通用编程概念
 - 只讲常用写法,冷门的用法和写法不介绍
+- 代码能直接看懂的基本写法(如普通的if/else)不加注释
 - 精简不等于省略: 代码中用到的Go概念和语法(如零值、%T等格式化动词)第一次出现时要说清楚是什么,一个概念尽量一句话说清楚
 - 注释不与Rust等其他语言对比
 - 只注释当前主题涉及的概念,不提前引入后续主题的内容
