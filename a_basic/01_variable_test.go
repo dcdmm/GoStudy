@@ -29,10 +29,15 @@ func TestVariable(t *testing.T) {
 	fmt.Printf("%v %v %v %q\n", i, f, b, s) // print->0 0 false ""
 	fmt.Printf("%T %T %T %T\n", i, f, b, s) // print->int float64 bool string
 
-	// var 变量名 类型 = 值: 显式指定类型并赋值,常用于想要的类型与自动推断的不同时(100默认推断为int)
+	// var name type = value: 显式指定类型并赋值
 	var count int64 = 100
 	var ratio float64 = 1
 	fmt.Printf("%v %T, %v %T\n", count, count, ratio, ratio) // print->100 int64, 1 float64
+
+	// var name = value: 省略类型,由值自动推断
+	var count2 = 100
+	var ratio2 = 1
+	fmt.Printf("%v %T, %v %T\n", count2, count2, ratio2, ratio2) // print->100 int, 1 int
 
 	// :=声明并初始化新变量,类型自动推断,只能在函数内使用;给已有变量赋值用=
 	n := 10

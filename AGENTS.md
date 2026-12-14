@@ -48,3 +48,4 @@ Go 官方实战教程: https://go.dev/doc/tutorial/
 - 注释不与Rust等其他语言对比
 - 只注释当前主题涉及的概念,不提前引入后续主题的内容
 - 有输出的语句在行尾用 `// print->输出内容` 标注
+- 注释中的语法格式用英文占位符,如: var name type = value
