@@ -1,5 +1,4 @@
 // 变量与零值
-// 运行: go test -v -run '^TestVariable$' ./a_basic
 
 package a_basic
 
@@ -29,6 +28,11 @@ func TestVariable(t *testing.T) {
 	// %T: 输出值的类型
 	fmt.Printf("%v %v %v %q\n", i, f, b, s) // print->0 0 false ""
 	fmt.Printf("%T %T %T %T\n", i, f, b, s) // print->int float64 bool string
+
+	// var 变量名 类型 = 值: 显式指定类型并赋值,常用于想要的类型与自动推断的不同时(100默认推断为int)
+	var count int64 = 100
+	var ratio float64 = 1
+	fmt.Printf("%v %T, %v %T\n", count, count, ratio, ratio) // print->100 int64, 1 float64
 
 	// :=声明并初始化新变量,类型自动推断,只能在函数内使用;给已有变量赋值用=
 	n := 10

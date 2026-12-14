@@ -29,7 +29,7 @@ Go 官方实战教程: https://go.dev/doc/tutorial/
 - 一个知识点一个文件: 在一级目录下写xxx_test.go,内含一个TestXxx函数,如: a_basic/01_variable_test.go中的TestVariable
 - 文件名加两位数字前缀表示学习顺序,如: 01_variable_test.go、02_constant_test.go
 - 运行: go test -v -run '^TestVariable$' ./a_basic (需加-v才显示输出;^$避免匹配到同前缀的其他Test)
-- 文件开头注释写明知识点名称和运行命令
+- 文件开头注释写明知识点名称
 - package名与所在目录同名,如: package a_basic
 - 同一目录下所有文件属于同一个package,包级标识符(变量、常量、类型、函数)不能重名,命名尽量具体,如: appVersion而不是version
 - 必须作为独立程序运行的知识点(如os.Args、os.Exit、main退出对goroutine的影响、HTTP服务)才单独建目录,内含main.go(package main),运行: go run ./f_concurrency/xxx
