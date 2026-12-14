@@ -13,7 +13,7 @@ var appVersion = "1.0"
 var (
 	serverHost = "localhost"
 	serverPort = 8080
-) // 声明多个变量
+) // 同时声明多个变量
 
 func TestVariable(t *testing.T) {
 	// 零值(zero value): 声明时未赋值的变量自动取零值,数值为0,bool为false,string为""
@@ -47,10 +47,10 @@ func TestVariable(t *testing.T) {
 	// 多变量:=中至少有一个新变量即可,已有的n只被赋值
 	n, w := 20, "new"
 	fmt.Println(n, w) // print->20 new
-	// n, w := 30, "x" // 编译错误: no new variables on left side of :=
+	// n, w := 30, "x" // 报错: no new variables on left side of :=
 
 	fmt.Println(appVersion, serverHost, serverPort) // print->1.0 localhost 8080
 
-	// 局部变量声明后未使用会编译错误
-	// var unused int // declared and not used: unused
+	// 局部变量声明后未使用会报错
+	// var unused int // 报错: declared and not used: unused
 }

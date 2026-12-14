@@ -21,14 +21,14 @@ func TestConstant(t *testing.T) {
 
 	// 写了类型的常量,类型固定
 	const typedTen int = 10
-	// var c float64 = typedTen // 编译错误: int不能赋给float64
+	// var c float64 = typedTen // 报错: cannot use typedTen (constant 10 of type int) as float64 value in variable declaration
 
 	// iota: const块内的行号(从0开始逐行加1),常用于定义枚举;省略右侧时沿用上一行的表达式
 	const (
 		statusPending = iota
 		statusRunning
 		statusDone
-	) // 声明多个常量
+	) // 同时声明多个常量
 	fmt.Println(statusPending, statusRunning, statusDone) // print->0 1 2
 
 	// iota可参与表达式;_(空白标识符)丢弃iota为0的值
