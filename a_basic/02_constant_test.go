@@ -19,7 +19,7 @@ func TestConstant(t *testing.T) {
 	var b float64 = ten
 	fmt.Printf("%T %T\n", a, b) // print->int float64
 
-	// 写了类型的常量,类型固定
+	// 写了类型的常量(类型固定)
 	const typedTen int = 10
 	// var c float64 = typedTen // 报错: cannot use typedTen (constant 10 of type int) as float64 value in variable declaration
 

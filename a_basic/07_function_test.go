@@ -17,11 +17,16 @@ func divMod(a, b int) (int, int) {
 	return a / b, a % b
 }
 
-// 命名返回值: 相当于在函数开头声明的变量(初始为零值),return可不写返回值
-func rectSize(w, h int) (area, perimeter int) {
-	area = w * h
-	perimeter = 2 * (w + h)
-	return
+// 命名返回值: 给返回值起名,相当于在函数开头声明了这些变量(初始为零值)
+// 只写return时,按声明顺序返回这些变量的当前值;类型相同时可合并写,如(w, h int)
+func parseUser(s string) (name string, age int, ok bool) {
+	if s == "" {
+		return // 未赋值,返回零值: "" 0 false
+	}
+	name = s
+	age = 18
+	ok = true
+	return // 等价于return name, age, ok
 }
 
 // 可变参数: ...T只能放在最后,函数内nums的类型是[]int
@@ -44,8 +49,10 @@ func TestFunction(t *testing.T) {
 	_, r2 := divMod(9, 4)
 	fmt.Println(r2) // print->1
 
-	area, perimeter := rectSize(3, 4)
-	fmt.Println(area, perimeter) // print->12 14
+	name, age, ok := parseUser("Tom")
+	fmt.Println(name, age, ok) // print->Tom 18 true
+	name, age, ok = parseUser("")
+	fmt.Printf("%q %v %v\n", name, age, ok) // print->"" 0 false
 
 	fmt.Println(sum(), sum(1, 2, 3)) // print->0 6
 
