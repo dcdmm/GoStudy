@@ -1,4 +1,5 @@
 // 函数、多返回值与可变参数
+// Go不支持默认参数和函数重载
 
 package a_basic
 
@@ -18,7 +19,9 @@ func divMod(a, b int) (int, int) {
 }
 
 // 命名返回值: 给返回值起名,相当于在函数开头声明了这些变量(初始为零值)
-// 只写return时,按声明顺序返回这些变量的当前值;类型相同时可合并写,如(w, h int)
+// 只写return时,按声明顺序返回这些变量的当前值;也可以显式写出返回值,两种return可以混用
+// 类型相同时可合并写,如(w, h int);返回值要么全部命名,要么全部不命名
+// func bad() (name string, int) // 报错: syntax error: missing parameter type
 func parseUser(s string) (name string, age int, ok bool) {
 	if s == "" {
 		return // 未赋值,返回零值: "" 0 false
@@ -32,7 +35,6 @@ func parseUser(s string) (name string, age int, ok bool) {
 // 可变参数: ...T只能放在最后,函数内nums的类型是[]int
 func sum(nums ...int) int {
 	total := 0
-	// for _, n := range nums: 依次取出每个元素,_忽略索引
 	for _, n := range nums {
 		total += n
 	}
@@ -53,8 +55,8 @@ func TestFunction(t *testing.T) {
 	fmt.Println(name, age, ok) // print->Tom 18 true
 	name, age, ok = parseUser("")
 	fmt.Printf("%q %v %v\n", name, age, ok) // print->"" 0 false
+	name, age, ok = parseUser("admin")
+	fmt.Println(name, age, ok) // print->admin 0 true
 
 	fmt.Println(sum(), sum(1, 2, 3)) // print->0 6
-
-	// Go不支持默认参数和函数重载
 }

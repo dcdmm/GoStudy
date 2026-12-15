@@ -40,4 +40,15 @@ func TestFor(t *testing.T) {
 		fmt.Print(i, " ") // print->0 1 2
 	}
 	fmt.Println()
+
+	// for index, value := range collection: 每轮依次得到元素的索引和值;不需要索引时用_代替
+	nums := []int{10, 20, 30}
+	for i, v := range nums {
+		fmt.Printf("%d:%d ", i, v) // print->0:10 1:20 2:30
+	}
+	fmt.Println()
+	for _, v := range nums {
+		fmt.Print(v, " ") // print->10 20 30
+	}
+	fmt.Println()
 }
