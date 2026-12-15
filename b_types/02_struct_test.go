@@ -40,7 +40,7 @@ func TestStruct(t *testing.T) {
 	p2 := person{name: "Ann"}
 	// 按字段顺序初始化: 必须写全所有字段
 	p3 := person{"Jerry", 20}
-	// 只声明不初始化,所有字段都为零值
+	// 只声明不初始化,所有字段均为零值
 	var p4 person
 	// %+v: 输出结构体时带上字段名
 	fmt.Printf("%v %+v\n", p1, p2) // print->{Tom 18} {name:Ann age:0}
