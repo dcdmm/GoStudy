@@ -68,7 +68,7 @@ func TestSlice(t *testing.T) {
 
 	// 两个切片之间不能用==比较,只能和nil比较(判断是不是nil)
 	// fmt.Println(src == dst) // 报错: invalid operation: src == dst (slice can only be compared to nil)
-	// 比较两个切片的元素是否相同,用标准库的slices.Equal
+	// 比较两个切片的元素是否相同,用标准库的slices.Equal函数
 	a := []int{1, 2, 3}
 	b := []int{1, 2, 3}
 	fmt.Println(slices.Equal(a, b), a == nil) // print->true false
