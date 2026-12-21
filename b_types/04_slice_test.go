@@ -66,6 +66,20 @@ func TestSlice(t *testing.T) {
 	fmt.Println(src) // print->[100 2 3]
 	fmt.Println("***********************************")
 
+	// 浅复制: 复制struct时,只把struct自身的每个字段原样复制一份,不会复制字段指向的数据
+	// members字段自身只是"指针+len+cap",复制后teamA和teamB的members指向同一个底层数组
+	teamA := team{name: "A", members: []string{"tom", "ann"}}
+	teamB := teamA
+	teamB.name = "B"          // 改的是teamB自己的字段,不影响teamA
+	teamB.members[0] = "bob"  // 改的是共用的底层数组,teamA也会变
+	fmt.Println(teamA, teamB) // print->{A [bob ann]} {B [bob ann]}
+	// 需要完全独立的副本时,要再单独复制slice字段,slices.Clone会创建新的底层数组
+	teamC := teamA
+	teamC.members = slices.Clone(teamA.members)
+	teamC.members[0] = "jack"
+	fmt.Println(teamA, teamC) // print->{A [bob ann]} {A [jack ann]}
+	fmt.Println("***********************************")
+
 	// 两个切片之间不能用==比较,只能和nil比较(判断是不是nil)
 	// fmt.Println(src == dst) // 报错: invalid operation: src == dst (slice can only be compared to nil)
 	// 比较两个切片的元素是否相同,用标准库的slices.Equal函数
