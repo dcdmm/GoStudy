@@ -11,21 +11,22 @@ type rect struct {
 	width, height float64
 }
 
-// 方法: 带接收者(receiver)的函数,写作func (r T) name(params) results,调用时写value.name(args)
-// 接收者名一般取类型名的首字母小写,如r,不用this、self
-// 值接收者: r是调用者的副本,适合只读取不修改的方法
+// 方法: 属于某个类型的函数,写作func (r T) name(params) results
+// (r T)叫接收者(receiver),相当于一个写在函数名前面的特殊参数: 调用x.area()时,点号前的x会传给r
+// 接收者名一般取类型名的首字母小写,如rect用r,不用this、self
+// 值接收者(r rect): 和普通参数一样按值传递,r是x的副本,适合只读取不修改的方法
 func (r rect) area() float64 {
 	return r.width * r.height
 }
 
-// 值接收者中修改字段: 只修改了副本,调用者不受影响
+// 值接收者中给字段赋值: 改的是副本r自己的字段,调用者不受影响
+// 但如果字段是slice、map、指针,通过它修改指向的数据仍会影响调用者(浅复制)
 func (r rect) scaleByValue(factor float64) {
 	r.width *= factor
 	r.height *= factor
 }
 
 // 指针接收者: r指向调用者本身,修改会生效,同时避免复制整个struct
-// 需要修改接收者或struct较大时用指针接收者;同一类型的方法一般统一用一种接收者(这里为了对比混用了两种)
 func (r *rect) scale(factor float64) {
 	r.width *= factor
 	r.height *= factor
