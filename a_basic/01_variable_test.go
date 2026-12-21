@@ -10,6 +10,8 @@ import (
 // 包级变量只能用var声明
 var appVersion = "1.0"
 
+// badVersion := "1.0" // 报错: syntax error: non-declaration statement outside function body
+
 var (
 	serverHost = "localhost"
 	serverPort = 8080
