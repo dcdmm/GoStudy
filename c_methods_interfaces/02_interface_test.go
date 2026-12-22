@@ -34,40 +34,21 @@ type resizer interface {
 	scale(factor float64)
 }
 
-type point struct {
-	x, y int
-}
-
-// fmt.Stringer是标准库的接口,只有一个方法String() string
-// 实现了它的类型,用fmt输出时会调用String()得到要显示的内容
-func (p point) String() string {
-	// fmt.Sprintf: 按格式生成字符串并返回,不输出
-	return fmt.Sprintf("(%d, %d)", p.x, p.y)
-}
-
 func TestInterface(t *testing.T) {
-	// 实现接口不需要声明: 类型只要拥有接口要求的全部方法,就自动实现了该接口
-	// rect(01_method中定义)和circle都有area() float64方法,所以都实现了shape
+	// 接口的实现是自动的: 类型拥有接口要求的全部方法(方法名、参数、返回值都一致),就实现了该接口,不需要写任何声明
+	// 接口shape只要求area() float64,rect和circle都有这个方法,所以都实现了shape
 	var s shape = rect{width: 2, height: 3}
-	fmt.Println(s.area()) // print->6
-	// 接口变量内部保存了具体类型和具体值,调用方法时执行的是具体类型的方法
+	// s中存的是哪个类型的值,s.area()就执行哪个类型的area()
+	fmt.Printf("%T %v\n", s, s.area()) // print->c_methods_interfaces.rect 6
 	s = circle{radius: 1}
-	fmt.Println(s.area()) // print->3.141592653589793
-	fmt.Printf("%T\n", s) // print->c_methods_interfaces.circle
+	fmt.Printf("%T %v\n", s, s.area()) // print->c_methods_interfaces.circle 3.141592653589793
 	shapes := []shape{rect{width: 2, height: 3}, circle{radius: 1}}
 	fmt.Println(totalArea(shapes)) // print->9.141592653589793
 	fmt.Println("***********************************")
 
-	// rect的scale是指针接收者,这个方法只属于*rect,所以只有*rect实现了resizer,rect没有
-	// (01_method中变量r能调用r.scale(),是因为Go自动取了地址;赋值给接口时不会自动取地址)
+	// 指针接收者的方法只属于指针类型: scale定义为func (r *rect) scale(...),所以*rect实现了resizer,rect没有实现
 	var rs resizer = &rect{width: 1, height: 1}
 	rs.scale(2)
 	fmt.Println(rs) // print->&{2 2}
 	// var bad resizer = rect{width: 1, height: 1} // 报错: cannot use rect{…} (value of struct type rect) as resizer value in variable declaration: rect does not implement resizer (method scale has pointer receiver)
-	fmt.Println("***********************************")
-
-	// 标准库的接口一般很小,常以er结尾,如fmt.Stringer、io.Reader
-	p := point{x: 1, y: 2}
-	fmt.Println(p)           // print->(1, 2)
-	fmt.Printf("点: %v\n", p) // print->点: (1, 2)
 }
