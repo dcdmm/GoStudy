@@ -10,6 +10,7 @@ import (
 )
 
 // 需要让调用者判断是哪种错误时,把error定义为包级变量,命名以err开头(供其他包使用时以Err开头)
+// errors.New每次都会返回新的错误对象(文字相同也不相等)
 var errUserNotFound = errors.New("用户不存在")
 
 func findUser(id int) (string, error) {
@@ -19,7 +20,7 @@ func findUser(id int) (string, error) {
 	return "Tom", nil
 }
 
-// 包装错误: 用fmt.Errorf给原错误加上说明,再返回给调用者
+// 包装错误: fmt.Errorf会创建一个新的error,内容为说明加原错误的文字,原错误本身不会被修改
 // %w: 显示原错误的文字,并保存原错误,供errors.Is判断
 func loadUser(id int) (string, error) {
 	name, err := findUser(id)
@@ -30,10 +31,11 @@ func loadUser(id int) (string, error) {
 }
 
 func TestWrapIs(t *testing.T) {
-	// err是包装后的新error,里面保存着原错误errUserNotFound
+	// err是loadUser用%w包装errUserNotFound得到的新error
 	_, err := loadUser(2)
 	fmt.Println(err) // print->加载用户2失败: 用户不存在
-	// ==只比较err本身;errors.Is还会查找里面保存的错误,所以判断错误用errors.Is
+	// ==判断是不是同一个error: err是新创建的,和errUserNotFound不是同一个
+	// errors.Is还会查找err里面保存的原错误,所以判断是哪种错误使用errors.Is
 	fmt.Println(err == errUserNotFound)          // print->false
 	fmt.Println(errors.Is(err, errUserNotFound)) // print->true
 	fmt.Println("***********************************")

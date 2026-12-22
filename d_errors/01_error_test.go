@@ -12,7 +12,7 @@ import (
 // 可能失败的函数,把error作为最后一个返回值: 成功时返回nil,失败时返回具体的错误
 func divide(a, b int) (int, error) {
 	if b == 0 {
-		return 0, errors.New("除数不能为0")
+		return 0, errors.New("除数不能为0") // errors.New: 用固定文字创建error
 	}
 	return a / b, nil
 }
