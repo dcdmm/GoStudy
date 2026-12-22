@@ -20,8 +20,9 @@ func TestTypeAssertion(t *testing.T) {
 	// fmt.Println(a + " go") // 报错: invalid operation: a + " go" (mismatched types any and string)
 	fmt.Println("***********************************")
 
-	// 类型断言: 取出接口变量中存入的值,写作value, ok := x.(T)
-	// 存入的类型是T时,value为取出的值,ok为true;否则value为T的零值,ok为false
+	// 类型断言: 判断接口变量x中存入的值是不是T类型,是就按T类型取出来,写作value, ok := x.(T)
+	// 是T类型: value为存入的值,类型为T,可以正常使用;ok为true
+	// 不是T类型: value为T的零值,没有意义;ok为false
 	str, ok := a.(string)
 	fmt.Println(str+" go", ok) // print->hello go true
 	num, ok := a.(int)
