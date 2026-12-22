@@ -46,7 +46,13 @@ func TestInterface(t *testing.T) {
 	fmt.Println(totalArea(shapes)) // print->9.141592653589793
 	fmt.Println("***********************************")
 
-	// 指针接收者的方法只属于指针类型: scale定义为func (r *rect) scale(...),所以*rect实现了resizer,rect没有实现
+	// 类型是否实现接口,还取决于方法的接收者:
+	// 1. 值接收者的方法,rect和*rect都拥有(通过指针总能取到值)
+	// area定义为func (r rect) area(),所以rect和*rect都实现了shape
+	s = &rect{width: 2, height: 3}
+	fmt.Printf("%T %v\n", s, s.area()) // print->*c_methods_interfaces.rect 6
+	// 2. 指针接收者的方法,只有*rect拥有(接口中存的值是副本,通过它修改不到原数据,所以不允许)
+	// scale定义为func (r *rect) scale(...),所以只有*rect实现了resizer,赋值时必须用&
 	var rs resizer = &rect{width: 1, height: 1}
 	rs.scale(2)
 	fmt.Println(rs) // print->&{2 2}
