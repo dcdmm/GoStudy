@@ -55,8 +55,8 @@ func TestEmbedding(t *testing.T) {
 	fmt.Println(a.name, a.level) // print->Tom 1
 	fmt.Println(a.user.name)     // print->Tom
 	// 相当于a.user.rename("Jack")
-	a.rename("Jack")             
-	fmt.Println(a.greet())       // print->你好,我是Jack
+	a.rename("Jack")
+	fmt.Println(a.greet()) // print->你好,我是Jack
 	fmt.Println("***********************************")
 
 	// 同名方法
