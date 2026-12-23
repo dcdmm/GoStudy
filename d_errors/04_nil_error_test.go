@@ -31,7 +31,7 @@ func TestNilError(t *testing.T) {
 	err := validateBad(18)
 	fmt.Println(err == nil) // print->false
 	fmt.Printf("%T\n", err) // print->*d_errors.fieldError
-	
+
 	// err中类型和值都没有,所以err等于nil
 	err = validateGood(18)
 	fmt.Println(err == nil) // print->true

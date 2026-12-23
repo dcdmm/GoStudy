@@ -23,10 +23,24 @@ func deferArgs() {
 	fmt.Print("x:", x, " ") // 立即执行,此时x为2
 }
 
+// return 1分三步: 
+// // 1. 给返回值n赋值1 
+// // 2. 执行defer 
+// // 3. 返回n的当前值
+// defer在返回之前执行,因此可以通过修改n来改变返回值
+func deferResult() (n int) {
+	defer func() {
+		n = 100
+	}() // defer后面必须是函数调用,所以匿名函数末尾要加()
+	return 1
+}
+
 func TestDefer(t *testing.T) {
 	deferOrder() // print->body defer2 defer1
 	fmt.Println()
 
 	deferArgs() // print->x:2 defer:1
 	fmt.Println()
+
+	fmt.Println(deferResult()) // print->100
 }

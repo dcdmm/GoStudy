@@ -56,7 +56,7 @@ func TestFunction(t *testing.T) {
 	name, age, ok = parseUser("")
 	fmt.Printf("%q %v %v\n", name, age, ok) // print->"" 0 false
 	name, age, ok = parseUser("admin")
-	fmt.Println(name, age, ok) // print->admin 0 true
+	fmt.Println(name, age, ok) // print->admin 18 true
 
 	fmt.Println(sum(), sum(1, 2, 3)) // print->0 6
 }
