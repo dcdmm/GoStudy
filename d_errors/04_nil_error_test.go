@@ -25,13 +25,15 @@ func validateGood(age int) error {
 }
 
 func TestNilError(t *testing.T) {
-	// error是接口,接口变量保存了类型和值,两者都没有时才等于nil
-	// validateBad返回的error中,类型为*fieldError,值为nil,所以不等于nil
+	// 接口变量会记录存入的类型和值,只要记录了类型,即使值为nil,接口也不等于nil
+	// return fe: 把*fieldError类型的nil指针存入error接口
+	// err中类型为*fieldError,值为nil;因为有类型,所以err不等于nil,没有出错却被判断为出错
 	err := validateBad(18)
-	fmt.Println(err != nil) // print->true
+	fmt.Println(err == nil) // print->false
 	fmt.Printf("%T\n", err) // print->*d_errors.fieldError
-	// validateGood返回的error中,类型和值都没有,所以等于nil
+	
+	// err中类型和值都没有,所以err等于nil
 	err = validateGood(18)
-	fmt.Println(err != nil) // print->false
+	fmt.Println(err == nil) // print->true
 	fmt.Printf("%T\n", err) // print-><nil>
 }
