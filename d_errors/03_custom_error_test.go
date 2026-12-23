@@ -42,5 +42,7 @@ func TestCustomError(t *testing.T) {
 	// value, ok := errors.AsType[T](err): 从err及其包装的错误中,取出类型为T的错误
 	if fe, ok := errors.AsType[*fieldError](err); ok {
 		fmt.Println(fe.field, fe.reason) // print->age 不能为负数
+		// fe是从err中取出的原错误,err仍保留着它,所以errors.Is为true
+		fmt.Println(errors.Is(err, fe)) // print->true
 	}
 }

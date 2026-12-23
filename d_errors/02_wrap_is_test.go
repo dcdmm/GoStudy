@@ -20,8 +20,7 @@ func findUser(id int) (string, error) {
 	return "Tom", nil
 }
 
-// 包装错误: fmt.Errorf会创建一个新的error,内容为说明加原错误的文字,原错误本身不会被修改
-// %w: 显示原错误的文字,并保存原错误,供errors.Is判断
+// 包装错误: 使用fmt.Errorf和%w创建新的error,添加说明文字,同时保留原错误err
 func loadUser(id int) (string, error) {
 	name, err := findUser(id)
 	if err != nil {
@@ -34,8 +33,8 @@ func TestWrapIs(t *testing.T) {
 	// err是loadUser用%w包装errUserNotFound得到的新error
 	_, err := loadUser(2)
 	fmt.Println(err) // print->加载用户2失败: 用户不存在
-	// ==判断是不是同一个error: err是新创建的,和errUserNotFound不是同一个
-	// errors.Is还会查找err里面保存的原错误,所以判断是哪种错误使用errors.Is
+	// ==: 只判断err本身是否为errUserNotFound
+	// errors.Is: 判断err本身或它保留的原错误是否为errUserNotFound
 	fmt.Println(err == errUserNotFound)          // print->false
 	fmt.Println(errors.Is(err, errUserNotFound)) // print->true
 	fmt.Println("***********************************")
