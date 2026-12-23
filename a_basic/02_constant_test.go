@@ -23,7 +23,7 @@ func TestConstant(t *testing.T) {
 	const typedTen int = 10
 	// var c float64 = typedTen // 报错: cannot use typedTen (constant 10 of type int) as float64 value in variable declaration
 
-	// iota: const块内的行号(从0开始逐行加1),常用于定义枚举;省略右侧时沿用上一行的表达式
+	// iota: const块内的行号(从0开始逐行加1);省略右侧时沿用上一行的表达式
 	const (
 		statusPending = iota
 		statusRunning
