@@ -20,17 +20,6 @@ func lastOf[T any](s []T) (T, bool) {
 	return s[len(s)-1], true
 }
 
-// comparable: 内置约束,限定T必须是能用==和!=比较的类型,如int、string;slice、map、函数不能比较,不能作为T
-func countOf[T comparable](s []T, target T) int {
-	count := 0
-	for _, v := range s {
-		if v == target { // 约束改为any时报错: invalid operation: v == target (incomparable types in type set)
-			count++
-		}
-	}
-	return count
-}
-
 // 多个类型参数: T为原元素类型,R为转换后的元素类型
 func mapSlice[T, R any](s []T, f func(T) R) []R {
 	result := make([]R, 0, len(s))
@@ -49,9 +38,6 @@ func TestGenericFunction(t *testing.T) {
 	fmt.Println(lastOf([]int{1, 2, 3}))     // print->3 true
 	fmt.Println(lastOf([]string{"a", "b"})) // print->b true
 	fmt.Println(lastOf([]int{}))            // print->0 false
-	fmt.Println("***********************************")
-
-	fmt.Println(countOf([]string{"a", "b", "a"}, "a")) // print->2
 	fmt.Println("***********************************")
 
 	// strconv.Itoa: 把int转换为string,这里T为int,R为string

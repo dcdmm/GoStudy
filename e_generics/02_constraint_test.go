@@ -8,8 +8,19 @@ import (
 	"testing"
 )
 
-// 约束是接口,可以用|列出允许的类型: T只能是int或float64
-// T只能使用所有列出类型都支持的运算,如int和float64都支持+
+// comparable: 内置约束,限定T必须是能用==和!=比较的类型,如int、string;slice、map、函数不能比较,不能作为T
+func countOf[T comparable](s []T, target T) int {
+	count := 0
+	for _, v := range s {
+		if v == target { // 约束改为any时报错: invalid operation: v == target (incomparable types in type set)
+			count++
+		}
+	}
+	return count
+}
+
+// 自定义约束: 在接口中写类型(而不是方法),限定T只能是这些类型,多个类型用|分隔
+// 函数中,T只能使用这些类型都支持的运算,如int和float64都支持+
 type number interface {
 	int | float64
 }
@@ -24,7 +35,7 @@ func sumOf[T number](s []T) T {
 
 type score int
 
-// ~int: 不仅包括int,还包括用type name int定义的类型,如score
+// ~int: 包括int和以int为基础定义的类型(如score);不加~时只包括int
 type wideNumber interface {
 	~int | ~float64
 }
@@ -45,10 +56,13 @@ func maxOf[T cmp.Ordered](first T, rest ...T) T {
 }
 
 func TestConstraint(t *testing.T) {
+	fmt.Println(countOf([]string{"a", "b", "a"}, "a")) // print->2
+	fmt.Println("***********************************")
+
 	fmt.Println(sumOf([]int{1, 2, 3}))      // print->6
 	fmt.Println(sumOf([]float64{1.5, 2.5})) // print->4
 	// sumOf([]string{"a", "b"}) // 报错: string does not satisfy number (string missing in int | float64)
-	// 列出类型的接口只能作为约束,不能作为变量的类型
+	// 写了类型的接口只能作为约束,如[T number];只写方法的接口才能用来声明变量
 	// var n number = 1 // 报错: cannot use type number outside a type constraint: interface contains type constraints
 	fmt.Println("***********************************")
 
