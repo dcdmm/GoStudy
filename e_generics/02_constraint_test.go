@@ -62,7 +62,10 @@ func TestConstraint(t *testing.T) {
 	fmt.Println(sumOf([]int{1, 2, 3}))      // print->6
 	fmt.Println(sumOf([]float64{1.5, 2.5})) // print->4
 	// sumOf([]string{"a", "b"}) // 报错: string does not satisfy number (string missing in int | float64)
-	// 写了类型的接口只能作为约束,如[T number];只写方法的接口才能用来声明变量
+	fmt.Println("***********************************")
+
+	// 接口中只有方法(如error): 可以声明变量,也可以作为约束
+	// 接口中有类型(如number,无论是否还有方法): 只能作为约束,不能声明变量
 	// var n number = 1 // 报错: cannot use type number outside a type constraint: interface contains type constraints
 	fmt.Println("***********************************")
 
