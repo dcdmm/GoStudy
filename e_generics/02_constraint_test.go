@@ -19,11 +19,14 @@ func countOf[T comparable](s []T, target T) int {
 	return count
 }
 
-// 自定义约束: 在接口中写类型(而不是方法),限定T只能是这些类型,多个类型用|分隔
-// 函数中,T只能使用这些类型都支持的运算,如int和float64都支持+
+// 接口(类型): 一组类型,写作type name interface { type1 | type2 }
+// 只能作为约束,不能声明变量(只有方法的接口两者都可以)
+// T只能是其中的类型,且只能使用这些类型都支持的运算,如int和float64都支持+
 type number interface {
 	int | float64
 }
+
+// var n number = 1 // 报错: cannot use type number outside a type constraint: interface contains type constraints
 
 func sumOf[T number](s []T) T {
 	var total T
@@ -64,13 +67,12 @@ func TestConstraint(t *testing.T) {
 	// sumOf([]string{"a", "b"}) // 报错: string does not satisfy number (string missing in int | float64)
 	fmt.Println("***********************************")
 
-	// 接口中只有方法(如error): 可以声明变量,也可以作为约束
-	// 接口中有类型(如number,无论是否还有方法): 只能作为约束,不能声明变量
 	// var n number = 1 // 报错: cannot use type number outside a type constraint: interface contains type constraints
 	fmt.Println("***********************************")
 
-	// score和int是不同的类型: number只列出了int,所以不接受score,wideNumber中的~int接受
+	// sumOf的约束number写的是int,只包括int本身,因此T不能是score
 	// sumOf([]score{1, 2}) // 报错: score does not satisfy number (possibly missing ~ for int in number)
+	// double的约束wideNumber写的是~int,包括以int为基础定义的类型,因此T可以是score
 	fmt.Println(double(score(45))) // print->90
 	fmt.Println("***********************************")
 

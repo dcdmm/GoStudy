@@ -1,4 +1,4 @@
-// 接口
+// 接口(方法)
 
 package c_methods_interfaces
 
@@ -8,8 +8,7 @@ import (
 	"testing"
 )
 
-// 接口(interface): 规定类型必须满足的要求,写作type name interface { methods }
-// 如shape要求类型拥有方法area() float64
+// 接口(interface): 一组方法签名,写作type name interface { methods }
 type shape interface {
 	area() float64
 }
